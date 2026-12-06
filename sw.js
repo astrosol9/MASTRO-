@@ -1,6 +1,6 @@
 // Mastro: funziona anche offline.
 // Cambia il numero di versione ogni volta che aggiorni l'app, così i telefoni scaricano la nuova.
-const VERSION = 'mastro-v2';
+const VERSION = 'mastro-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

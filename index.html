@@ -104,10 +104,10 @@ label.f{display:block;margin:10px 0}label.f span{display:block;font-size:13px;co
 
 <script>
 {
-const OUT_CATS=['Casa','Bollette','Spesa alimentare','Trasporti','Lavoro','Salute e benessere','Ristoranti e bar','Svago','Abbonamenti','Vestiti','Regali','Contanti','Altro'];
-const IN_CATS=['Lavoro PT','Rimborsi','Altre entrate'];
-const COL={'Casa':'#3b5bdb','Bollette':'#1c7ed6','Spesa alimentare':'#2f9e44','Trasporti':'#f08c00','Lavoro':'#5f3dc4','Salute e benessere':'#0ca678','Ristoranti e bar':'#e8590c','Svago':'#d6336c','Abbonamenti':'#9c36b5','Vestiti':'#a61e4d','Regali':'#c2255c','Contanti':'#5c940d','Altro':'#868e96','Lavoro PT':'#137a4b','Rimborsi':'#20c997','Altre entrate':'#40c057'};
-const KW=[[/prelievo|prelevamento|atm |bancomat|withdrawal|retrait/i,'Contanti'],[/delhaize|colruyt|carrefour|aldi|lidl|okay|spar|albert heijn|proxy|intermarch|esselunga|conad|coop|eurospin|pam |penny|tigros|bennet|iper|despar|crai|naturalia|bio-planet|match/i,'Spesa alimentare'],[/stib|mivb|sncb|nmbs|de lijn|uber|bolt|villo|shell|total|esso|parking|q-park|trenitalia|italo|ryanair|easyjet|brussels airlines|flixbus|eni |q8|telepass|autostrad/i,'Trasporti'],[/netflix|spotify|disney|prime|apple\.com|icloud|google|youtube|chatgpt|claude|anthropic|canva|adobe/i,'Abbonamenti'],[/engie|luminus|vivaqua|sibelga|proximus|orange|telenet|base|voo/i,'Bollette'],[/loyer|huur|affitto|rent/i,'Casa'],[/pharma|apotheek|farmacia|docteur|dokter|medic/i,'Salute e benessere'],[/resto|restaurant|bar |cafe|café|pizza|sushi|deliveroo|uber eats|takeaway/i,'Ristoranti e bar'],[/zara|h&m|primark|decathlon|uniqlo/i,'Vestiti'],[/basic.?fit|gym|palestra|fitness/i,'Lavoro']];
+const OUT_CATS=['Casa','Bollette','Assicurazioni','Spesa alimentare','Ristoranti e bar','Trasporti','Viaggi','Salute e benessere','Svago','Abbonamenti','Shopping online','Rate (PayPal/Klarna)','Vestiti','Regali','Bonifici a persone','Lavoro','Contanti','Altro'];
+const IN_CATS=['Lavoro PT','Famiglia','Bonifici da persone','Contanti versati','Rimborsi','Altre entrate'];
+const COL={'Casa':'#3b5bdb','Bollette':'#1c7ed6','Assicurazioni':'#4263eb','Spesa alimentare':'#2f9e44','Ristoranti e bar':'#e8590c','Trasporti':'#f08c00','Viaggi':'#1098ad','Salute e benessere':'#0ca678','Svago':'#d6336c','Abbonamenti':'#9c36b5','Shopping online':'#f76707','Rate (PayPal/Klarna)':'#c92a2a','Vestiti':'#a61e4d','Regali':'#c2255c','Bonifici a persone':'#5c7cfa','Lavoro':'#5f3dc4','Contanti':'#5c940d','Altro':'#868e96','Lavoro PT':'#137a4b','Famiglia':'#2b8a3e','Bonifici da persone':'#20c997','Contanti versati':'#74b816','Rimborsi':'#38d9a9','Altre entrate':'#40c057'};
+const KW=[[/paga in 3 rate|klarna|scalapay|pagolight/i,'Rate (PayPal/Klarna)'],[/prelievo|prelevamento|bancomat|withdrawal|retrait/i,'Contanti'],[/pypl paymthly|apple\.com|google|itunes|spid|prime video|amazon prime|microsoft|mysec|dpro method|sims resource|netflix|spotify|disney|icloud|youtube|chatgpt|claude|anthropic|canva|adobe/i,'Abbonamenti'],[/metlife|credit agricole|assicuraz|polizz|allianz|generali|unipol|axa/i,'Assicurazioni'],[/booking|airbnb|sea rent|poetto|sea shop|hotel|ryanair|easyjet|brussels airlines|flixbus/i,'Viaggi'],[/dropticke?|trenit|italo|autoservizi|stib|mivb|sncb|nmbs|de lijn|uber|bolt|villo|parking|q-park|telepass|autostrad|\beni\b|\bq8\b|shell|esso/i,'Trasporti'],[/delhaize|colruyt|carrefour|aldi|lidl|okay|spar|albert heijn|proxy|intermarch|esselunga|conad|coop|eurospin|\bpam\b|penny|tigros|bennet|despar|crai|naturalia|bio-planet|oasi|hurra|umbro|shopsi|macelleria|carni|asfodelo|^md |\bmd san|pan via|market|supermerc|alimentar/i,'Spesa alimentare'],[/caff[eè]|\bbar\b|pasticceria|barbacco|teaperugia|priorita|sfizio|bangali|flamin|simbiosi|take off|trane|eurobar|brothers|cecchini|pincetto|resto|restaurant|pizz|sushi|deliveroo|uber eats|takeaway|gelat/i,'Ristoranti e bar'],[/cinegatti|cinema|feltrinelli|librer|mondadori|teatro|museo/i,'Svago'],[/gym|palestra|fitness|farmacia|pharma|apotheek|tigota|parafarm|medic|clinic/i,'Salute e benessere'],[/amazon|escarpe|asos|zalando|shein|temu|aliexpress/i,'Shopping online'],[/zara|h&m|primark|decathlon|uniqlo/i,'Vestiti'],[/engie|luminus|vivaqua|sibelga|proximus|orange|telenet|voo|enel|hera|iliad|tim\b|vodafone|wind/i,'Bollette'],[/loyer|huur|affitto|rent\b|condominio/i,'Casa']];
 
 const pad=n=>String(n).padStart(2,'0');
 const td=new Date();const TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
@@ -249,8 +249,11 @@ function openTx(id){const[om,old]=id?findTx(id):[null,null];let t=old?{...old}:{
 
 /* ---------- import estratto conto ---------- */
 const XFER=/giroconto|trasferimento tra|ricarica carta|ricarica prepagata|tra i tuoi conti|own account/i;
-function mkRow(d,n,a){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,70);const out=a<0;
-  return {id:uid(),t:out?'out':'in',a:Math.abs(Math.round(a*100)/100),c:out?guess(n):(/rimbors|storno|refund/i.test(n)?'Rimborsi':'Lavoro PT'),d,n,f:false,ts:Date.now()}}
+const FIXRX=/pypl paymthly|apple\.com|prime video|amazon prime|microsoft|metlife|credit agricole|assicuraz|netflix|spotify/i;
+function mkRow(d,n,a){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,70);const out=a<0;let c;
+  if(out)c=/^A /.test(n)?(/regal/i.test(n)?'Regali':'Bonifici a persone'):guess(n);
+  else c=/rimbors|storno|refund/i.test(n)?'Rimborsi':/versamento contanti/i.test(n)?'Contanti versati':/^Da /.test(n)?'Bonifici da persone':/lezion|\bpt\b|coach|allenament|personal/i.test(n)?'Lavoro PT':'Altre entrate';
+  return {id:uid(),t:out?'out':'in',a:Math.abs(Math.round(a*100)/100),c,d,n,f:out&&FIXRX.test(n),ts:Date.now()}}
 function parseDate(x){let m=String(x).trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${pad(m[2])}-${pad(m[1])}`}m=String(x).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[1]}-${m[2]}-${m[3]}`:null}
 function parseLines(txt){const out=[];for(const raw of txt.split(/\r?\n/)){const line=raw.trim();if(!line)continue;const sep=line.includes(';')?';':line.includes('\t')?'\t':line.includes(',')&&!/\d,\d{2}\b/.test(line)?',':/\s{2,}/;const f=line.split(sep).map(x=>x.trim().replace(/^"|"$/g,'')).filter(x=>x!=='');
   let d=null,di=-1;f.forEach((x,i)=>{if(d)return;const p=parseDate(x);if(p){d=p;di=i}});
@@ -266,19 +269,38 @@ async function pdfLines(file,prog){
     rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.items.sort((a,b)=>a.x-b.x)))}
   return lines}
 const AMT=/^[-+−]?\s?(€\s?)?\d{1,3}(\.\d{3})*,\d{2}(\s?€)?$|^[-+−]?\s?(€\s?)?\d+,\d{2}(\s?€)?$/;
-function pdfParse(lines){let outX=null,inX=null,balX=null;const out=[];let last=null;
-  for(const l of lines)for(const it of l){if(/^(uscite|addebiti|dare|importo dare|addebito)$/i.test(it.s))outX=it.c;else if(/^(entrate|accrediti|avere|importo avere|accredito)$/i.test(it.s))inX=it.c;else if(/^saldo$/i.test(it.s))balX=it.c}
-  for(const l of lines){const txt=l.map(i=>i.s).join(' ');
-    if(/saldo (iniziale|finale|contabile|disponibile|al )|totale|^saldo\b/i.test(txt)){last=null;continue}
-    const di=l.findIndex(i=>parseDate(i.s.split(/\s+/)[0]));
+const tidy=s=>String(s).replace(/''/g,"'").replace(/\s+/g,' ').replace(/^[\s-]+|[\s-]+$/g,'');
+function descOf(first,L){const full=[first,...L].join(' ');let m;
+  if(/^Bonifico a Vostro favore/i.test(first)){const who=(L[0]||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());const cau=[];
+    for(const x of L.slice(1)){if(/^(BENEF|BIC)/.test(x))break;if((m=x.match(/(?:CASH|02INTER\w+)\s+(.+)$/))&&!/^NOT/.test(m[1]))cau.push(m[1]);else if((m=x.match(/^[0-9a-f]{8}-[0-9a-f-]+\s+(.+)$/)))cau.push(m[1]);else if(!/^(COD|02INTER|\d|[0-9a-f]{8}-)/i.test(x)&&!/NOT ?PROVIDED|Inviato da/i.test(x))cau.push(x)}
+    return tidy('Da '+who+(cau.length?' – '+cau.join(' '):''))}
+  if(/^Bonifico da Voi/i.test(first)){const who=(L[0]||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());const cau=L.slice(1).filter(x=>!/^\d/.test(x));return tidy('A '+who+(cau.length?' – '+cau.join(' '):''))}
+  if(/ADUE|addebito diretto|SDD/i.test(first)&&(m=full.match(/NOME:\s*(.+?)(?:\s+MANDATO|$)/)))return tidy('Addebito '+m[1]);
+  if(/^Versamento contanti/i.test(first))return 'Versamento contanti (ATM)';
+  if(/^Prelievo|^Prelevamento/i.test(first))return 'Prelievo contanti';
+  if((m=L.join(' ').match(/PRESSO\s+(.+?)(?:\s+\d{6,}|\s+\(CTV|$)/)))return tidy(m[1].replace(/\*\s?[A-Z0-9]{8,}/,'').replace(/^[A-Z0-9]{12,}#WWW\./,'').replace(/^[A-Z0-9]{12,}#/,''));
+  if(/^Pagamento su POS/i.test(first))return tidy(first.replace(/Pagamento su POS/i,''));
+  if(/^Pagamento Tramite POS/i.test(first)&&L[0])return tidy(L[0].split(/\d\d\/\d\d-\d\d:\d\d/)[0].replace(/\s*-?\s*Car\w*.*$/,''));
+  return tidy(full.replace(/\b\d{4}\s?X{4}.*$/,'').replace(/(carta )?n\.?\s?\d{4}x{4,}\d*/ig,'').slice(0,60))}
+function pdfParse(lines){let outX=null,inX=null,balX=null;const blocks=[];let cur=null;
+  for(const l of lines)for(const it of l){if(/^(uscite|addebiti|dare|importo dare|addebito)$/i.test(it.s))outX=it.c;else if(/^(entrate|accrediti|avere|importo avere|accredito)$/i.test(it.s)&&outX!==null)inX=it.c;else if(/^saldo$/i.test(it.s))balX=it.c}
+  for(const raw of lines){const l=raw.filter(i=>!/^\d{10,}-|-(ROP|POR)-/.test(i.s));if(!l.length)continue;const txt=l.map(i=>i.s).join(' ');
+    if(/saldo (iniziale|finale|contabile|disponibile|al )|^totale|^saldo\b/i.test(txt)){cur=null;continue}
+    if(/ADDEBITI.*ACCREDITI|^Pagina|DATA CONTABILE/i.test(txt))continue;
+    const tok=l.map(i=>i.s.split(/\s+/)[0]),dIdx=tok.findIndex(t=>parseDate(t));
     let amts=l.filter(i=>AMT.test(i.s));if(balX!==null&&amts.length>1)amts=amts.filter(i=>Math.abs(i.c-balX)>25);
-    if(di<0||!amts.length){if(last&&di<0&&!amts.length&&txt.length<80&&last.n.length<60)last.n=(last.n+' '+txt).slice(0,70);continue}
-    const am=amts[amts.length-1];let v=num(am.s.replace('−','-'));if(!isFinite(v)||v===0)continue;
-    if(!/^[-+−]/.test(am.s)){if(outX!==null&&inX!==null)v=Math.abs(am.c-outX)<=Math.abs(am.c-inX)?-Math.abs(v):Math.abs(v);
-      else v=/bonifico.*(favore|ricevuto)|accredito|stipendio|entrata|rimborso|ricevut/i.test(txt)?Math.abs(v):-Math.abs(v)}
-    const d=parseDate(l[di].s.split(/\s+/)[0]);
-    const desc=l.filter(i=>!AMT.test(i.s)&&!parseDate(i.s.split(/\s+/)[0])).map(i=>i.s).join(' ')+' '+l[di].s.split(/\s+/).slice(1).join(' ');
-    last=mkRow(d,desc.replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/g,'').replace(/\*{2,}\s?\d{4}/g,''),v);out.push(last)}
+    if(dIdx>=0&&dIdx<=1){const am=amts[amts.length-1]||null;
+      const rest=l.filter(i=>i!==am&&!parseDate(i.s.split(/\s+/)[0])).map(i=>i.s);
+      const firstWords=l.slice(dIdx).map(i=>i.s.split(/\s+/)).flat().filter(w=>!parseDate(w)).join(' ');
+      cur={d:parseDate(tok[dIdx]),first:tidy(rest.length?rest.join(' '):firstWords),L:[],am,txt};blocks.push(cur);continue}
+    if(!cur)continue;
+    if(!cur.am&&amts.length&&txt.length<20){cur.am=amts[amts.length-1];continue}
+    cur.L.push(txt)}
+  const out=[];
+  for(const b of blocks){if(!b.am)continue;let v=num(b.am.s.replace('−','-'));if(!isFinite(v)||v===0)continue;
+    if(!/^[-+−]/.test(b.am.s)){if(outX!==null&&inX!==null)v=Math.abs(b.am.c-outX)<=Math.abs(b.am.c-inX)?-Math.abs(v):Math.abs(v);
+      else v=/a vostro favore|bonifico.*ricevuto|accredito|stipendio|versamento|rimborso/i.test(b.first)?Math.abs(v):-Math.abs(v)}
+    out.push(mkRow(b.d,descOf(b.first,b.L),v))}
   return out}
 async function readFile(file,prog){const name=file.name.toLowerCase();
   if(name.endsWith('.pdf')){const lines=await pdfLines(file,prog);if(!lines.length)throw new Error('Il PDF non contiene testo leggibile (forse è una scansione).');
