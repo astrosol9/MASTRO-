@@ -1,0 +1,24 @@
+MASTRO – come metterla online su Vercel
+
+Contenuto della cartella:
+- index.html            l'app
+- manifest.webmanifest  nome "Mastro" e icona per l'installazione
+- sw.js                 la fa funzionare anche offline
+- icon-*.png, apple-touch-icon.png, favicon-32.png   le icone
+
+1. Carica TUTTA la cartella  come hai fatto per Serie:
+   - con GitHub: crea un nuovo repository "mastro", trascina dentro tutti i file , poi su Vercel fai "Add New > Project" e importalo;
+   - oppure con il metodo che hai usato per Serie.
+   Non serve nessuna impostazione: è un sito statico (Framework Preset: Other).
+
+2. Apri l'indirizzo che ti dà Vercel (tipo mastro-xxx.vercel.app) in Chrome sul telefono.
+
+3. Menu ⋮ > "Installa app" (ora deve comparire). L'icona arriva sulla Home senza il badge di Chrome.
+
+IMPORTANTE – i tuoi dati
+- I movimenti restano salvati sul telefono, dentro l'app.
+- Una volta ogni tanto vai in Movimenti > "Fai un backup" e tieni il file su Drive.
+- Se cambi telefono o cancelli i dati di Chrome: installa di nuovo l'app e usa "Ripristina backup".
+
+QUANDO AGGIORNI L'APP
+- Sostituisci i file su GitHub/Vercel e in sw.js aumenta il numero in 'mastro-v2' (v3, v4, ecc.).
